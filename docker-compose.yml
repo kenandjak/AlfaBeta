@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: alfabetizacao-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: alfabetizacao
+      POSTGRES_USER: educa_user
+      POSTGRES_PASSWORD: educa_password
+    ports:
+      - "5436:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
