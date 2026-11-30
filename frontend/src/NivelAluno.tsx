@@ -9,6 +9,7 @@ import {
   type Nivel,
   type Professor,
 } from './api/alfabetizacaoApi'
+import logo from './assets/logo.png'
 import './NivelAluno.css'
 
 interface Aviso {
@@ -89,8 +90,14 @@ function NivelAluno() {
 
   return (
     <main className="nivel-aluno">
-      <Link to="/inicio" className="nivel-aluno__voltar">← Voltar</Link>
+      <header className="nivel-aluno__topo">
+        <Link to="/inicio" className="relatorio__voltar" aria-label="Voltar">←</Link>
+        <img src={logo} className="nivel-aluno__logo" alt="Kids Sabiá" />
+      </header>
+
+      <div className="nivel-aluno__painel">
       <h1>Nível de alfabetização</h1>
+      <p className="nivel-aluno__intro">Escolha o aluno e registre o nível de alfabetização dele.</p>
 
       {carregando && <p role="status">Carregando… o primeiro acesso pode demorar um pouco.</p>}
 
@@ -146,6 +153,7 @@ function NivelAluno() {
           {salvando ? 'Salvando…' : 'Salvar nível'}
         </button>
       </form>
+      </div>
 
       {aviso && (
         <p className={`nivel-aluno__aviso nivel-aluno__aviso--${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>
