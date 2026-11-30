@@ -1,6 +1,3 @@
-/* Identidade visual Kids Sabiá: painel azul-claro de cantos bem arredondados, campos e botões
-   em formato de pílula, cores pastel da logo. As cores pastel ficam em fundos e formas;
-   textos usam tons escuros para garantir contraste. */
 .relatorio {
   --roxo: #4b4fa0;
   --texto: #1f2a44;
@@ -29,7 +26,9 @@
 .relatorio__voltar {
   align-self: flex-start;
   display: inline-block;
+  text-decoration: none;
   padding: 12px 0;
+  font-size: 32px;
   color: var(--roxo);
   font-weight: 500;
 }
@@ -106,7 +105,7 @@
 .relatorio__resumo { margin-bottom: 16px; }
 
 .grafico { padding: 12px; border-radius: 24px; background: var(--painel-suave); }
-.grafico svg { width: 100%; height: auto; display: block; }
+.grafico > svg { width: 100%; height: auto; display: block; }
 .grafico__grade { stroke: #8fb4d6; stroke-width: 1; stroke-dasharray: 4 4; }
 .grafico__linha-eixo { stroke: #4a556b; stroke-width: 1.5; }
 .grafico__eixo { font-size: 18px; font-weight: bold; fill: var(--texto); }
@@ -130,7 +129,9 @@
   list-style: none;
 }
 
-.grafico__legenda li { display: flex; align-items: center; gap: 8px; }
+.grafico__legenda li { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+/* Ícones da legenda: tamanho fixo e pequeno (sem herdar a largura total do gráfico). */
+.grafico__legenda svg { width: 16px; height: 16px; flex: none; }
 
 .relatorio__tabela-rolagem { overflow-x: auto; }
 .relatorio table { width: 100%; border-collapse: separate; border-spacing: 0; }
