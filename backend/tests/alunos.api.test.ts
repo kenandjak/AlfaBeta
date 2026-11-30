@@ -3,7 +3,9 @@ import type { Server } from "node:http";
 import { after, before, describe, it } from "node:test";
 import { criarApp } from "../src/app.js";
 import { AlunosService } from "../src/modules/alunos/alunos.service.js";
+import { RelatoriosService } from "../src/modules/relatorios/relatorios.service.js";
 import { RepositorioEmMemoria } from "./repositorio-em-memoria.js";
+import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.js";
 
 // Sobe a API de verdade (Express), mas com o repositório em memória.
 describe("API de níveis de alfabetização", () => {
@@ -13,7 +15,10 @@ describe("API de níveis de alfabetização", () => {
 
   before(async () => {
     repositorio.adicionarAluno(10, 1, 1);
-    servidor = criarApp(new AlunosService(repositorio)).listen(0);
+    servidor = criarApp(
+      new AlunosService(repositorio),
+      new RelatoriosService(new RepositorioRelatorioEmMemoria()),
+    ).listen(0);
     await new Promise((pronto) => servidor.once("listening", pronto));
     const endereco = servidor.address();
     assert.ok(endereco && typeof endereco === "object");

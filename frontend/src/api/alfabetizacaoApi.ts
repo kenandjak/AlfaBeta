@@ -56,3 +56,52 @@ export function registrarNivel(alunoId: number, professorId: number, nivelId: nu
     body: JSON.stringify({ professorId, nivelId }),
   })
 }
+
+export interface MudancaDeNivel {
+  dataTexto: string
+  de: Nivel
+  para: Nivel
+  tipo: 'Avanço' | 'Retrocesso'
+}
+
+export interface PontoDoGrafico {
+  data: string
+  dataTexto: string
+  nivel: Nivel
+  rotulo: string
+}
+
+export interface RelatorioProgresso {
+  aluno: { id: number; nome: string }
+  professor: { nome: string }
+  geradoEmTexto: string
+  periodo: { inicio: string; fim: string; inicioTexto: string; fimTexto: string }
+  niveis: Nivel[]
+  nivelInicial: Nivel
+  nivelAtual: Nivel
+  variacao: number
+  mudancas: MudancaDeNivel[]
+  pontos: PontoDoGrafico[]
+  resumo: string
+  alternativaTextual: string
+}
+
+export function buscarRelatorio(alunoId: number, professorId: number) {
+  return pedir<RelatorioProgresso>(`/api/alunos/${alunoId}/relatorio?professorId=${professorId}`)
+}
+
+// Baixa o PDF como arquivo. Erros da API (403, 404...) chegam como mensagem em JSON.
+export async function baixarRelatorioPdf(alunoId: number, professorId: number) {
+  let resposta: Response
+  try {
+    resposta = await fetch(`${urlBase}/api/alunos/${alunoId}/relatorio.pdf?professorId=${professorId}`)
+  } catch {
+    throw new Error(MENSAGEM_SEM_CONEXAO)
+  }
+  if (!resposta.ok) {
+    const erro = await resposta.json().catch(() => null)
+    throw new Error(erro?.mensagem ?? MENSAGEM_PADRAO)
+  }
+  const nome = /filename="([^"]+)"/.exec(resposta.headers.get('Content-Disposition') ?? '')?.[1]
+  return { arquivo: await resposta.blob(), nome: nome ?? 'relatorio-progresso.pdf' }
+}

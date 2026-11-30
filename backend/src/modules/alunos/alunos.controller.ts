@@ -1,14 +1,6 @@
 import { Router } from "express";
-import { ErroDeNegocio } from "../../shared/errors/erro-de-negocio.js";
+import { lerInteiroPositivo } from "../../shared/validacao/ler-inteiro-positivo.js";
 import type { AlunosService } from "./alunos.service.js";
-
-function lerInteiroPositivo(valor: unknown, nomeDoCampo: string): number {
-  const numero = typeof valor === "string" && valor.trim() !== "" ? Number(valor) : valor;
-  if (typeof numero !== "number" || !Number.isInteger(numero) || numero <= 0) {
-    throw new ErroDeNegocio(`Informe um valor válido para ${nomeDoCampo}.`, 400);
-  }
-  return numero;
-}
 
 export function criarRotasDeAlunos(service: AlunosService): Router {
   const rotas = Router();
