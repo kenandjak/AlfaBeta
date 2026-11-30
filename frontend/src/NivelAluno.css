@@ -1,0 +1,124 @@
+.nivel-aluno {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-family: 'Itim', sans-serif;
+  color: #0a426f;
+}
+
+.nivel-aluno h1 {
+  margin: 16px 0 24px;
+  font-size: 1.75rem;
+}
+
+.nivel-aluno__voltar {
+  display: inline-block;
+  padding: 12px 0;
+  color: #0a426f;
+}
+
+.nivel-aluno__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.nivel-aluno select {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 2px solid #5495c9;
+  border-radius: 12px;
+  font: inherit;
+  color: #0a426f;
+  background: white;
+}
+
+.nivel-aluno fieldset {
+  margin: 16px 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.nivel-aluno legend {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.nivel-aluno__opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 8px;
+  padding: 0 16px;
+  border: 2px solid #5495c9;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nivel-aluno__opcao input {
+  width: 22px;
+  height: 22px;
+  accent-color: #0a426f;
+}
+
+.nivel-aluno__opcao:has(input:checked) {
+  background: #0a426f;
+  border-color: #0a426f;
+  color: white;
+  font-weight: bold;
+}
+
+.nivel-aluno fieldset:disabled .nivel-aluno__opcao {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nivel-aluno__atual {
+  margin-bottom: 8px;
+}
+
+.nivel-aluno__salvar {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: #0a426f;
+  color: white;
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.nivel-aluno__salvar:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.nivel-aluno__aviso {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 2px solid;
+  border-radius: 12px;
+}
+
+.nivel-aluno__aviso--sucesso {
+  border-color: #1b6e3c;
+  background: #e8f5ec;
+  color: #0f4a27;
+}
+
+.nivel-aluno__aviso--erro {
+  border-color: #a12a2a;
+  background: #fdecec;
+  color: #7a1b1b;
+}
+
+.nivel-aluno a:focus-visible,
+.nivel-aluno select:focus-visible,
+.nivel-aluno__salvar:focus-visible,
+.nivel-aluno__opcao:has(input:focus-visible) {
+  outline: 3px solid #f4a340;
+  outline-offset: 2px;
+}
