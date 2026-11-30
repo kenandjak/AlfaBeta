@@ -1,0 +1,162 @@
+/* Identidade visual Kids Sabiá: painel azul-claro de cantos bem arredondados, campos e botões
+   em formato de pílula, cores pastel da logo. As cores pastel ficam em fundos e formas;
+   textos usam tons escuros para garantir contraste. */
+.relatorio {
+  --roxo: #4b4fa0;
+  --texto: #1f2a44;
+  --painel: #aad5f8;
+  --painel-suave: #eaf4fd;
+  --verde-agua: #01d0b2;
+  --laranja: #fd9c34;
+  --azul: #68befc;
+  --rosa: #fc8fe8;
+  --amarelo: #fdfa3b;
+
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 0 48px;
+  font-family: 'Poppins', 'Itim', sans-serif;
+  color: var(--texto);
+}
+
+.relatorio__topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.relatorio__voltar {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--roxo);
+  font-weight: 500;
+}
+
+.relatorio__logo { width: 240px; max-width: 70%; margin-bottom: 16px; }
+
+.relatorio__painel {
+  padding: 32px 24px 28px;
+  border-radius: 40px 40px 0 0;
+  background: var(--painel);
+}
+
+.relatorio h1 { margin: 0 0 8px; font-size: 1.75rem; font-weight: 700; color: var(--roxo); }
+.relatorio h2 { margin: 8px 0; font-size: 1.4rem; font-weight: 700; color: var(--roxo); }
+.relatorio h3 { margin: 28px 0 8px; font-size: 1.1rem; font-weight: 600; color: var(--roxo); }
+.relatorio__intro { margin-bottom: 24px; }
+
+.relatorio__campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.relatorio__campo label { padding-left: 8px; font-weight: 500; }
+
+.relatorio select {
+  min-height: 52px;
+  padding: 0 20px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  color: var(--texto);
+  background: white;
+}
+
+.relatorio__botao {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  border: 2px solid var(--roxo);
+  border-radius: 999px;
+  background: white;
+  color: var(--roxo);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.relatorio__botao:hover:not(:disabled) { background: var(--roxo); color: white; }
+.relatorio__botao:disabled { opacity: 0.7; cursor: progress; }
+
+.relatorio__aviso {
+  margin: 16px 16px 0;
+  padding: 12px 20px;
+  border: 2px solid;
+  border-radius: 24px;
+}
+
+.relatorio__aviso--andamento { border-color: var(--roxo); background: var(--painel-suave); color: var(--roxo); }
+.relatorio__aviso--sucesso { border-color: #1b6e3c; background: #e8f5ec; color: #0f4a27; }
+.relatorio__aviso--erro { border-color: #a12a2a; background: #fdecec; color: #7a1b1b; }
+
+.relatorio__resultado { margin: 32px 16px 0; }
+
+.relatorio__indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.relatorio__indicadores div { padding: 12px 16px; border-radius: 20px; }
+.relatorio__indicadores div:nth-child(1) { background: var(--painel); }
+.relatorio__indicadores div:nth-child(2) { background: #fddcf7; }
+.relatorio__indicadores div:nth-child(3) { background: #fff8b0; }
+.relatorio__indicadores dt { font-size: 0.8rem; color: #4a556b; }
+.relatorio__indicadores dd { margin: 0; font-weight: 700; font-size: 1.05rem; color: var(--roxo); }
+.relatorio__resumo { margin-bottom: 16px; }
+
+.grafico { padding: 12px; border-radius: 24px; background: var(--painel-suave); }
+.grafico svg { width: 100%; height: auto; display: block; }
+.grafico__grade { stroke: #8fb4d6; stroke-width: 1; stroke-dasharray: 4 4; }
+.grafico__linha-eixo { stroke: #4a556b; stroke-width: 1.5; }
+.grafico__eixo { font-size: 18px; font-weight: bold; fill: var(--texto); }
+.grafico__data { font-size: 14px; fill: var(--texto); }
+.grafico__rotulo { font-size: 14px; font-weight: bold; fill: var(--texto); }
+.grafico__degraus { fill: none; stroke: var(--roxo); stroke-width: 3; stroke-linejoin: round; }
+
+/* Forma diferente por nível + cor da logo como reforço. */
+.grafico__marcador { stroke: var(--texto); stroke-width: 2; }
+.grafico__marcador--0 { fill: var(--verde-agua); }
+.grafico__marcador--1 { fill: var(--laranja); }
+.grafico__marcador--2 { fill: var(--azul); }
+.grafico__marcador--3 { fill: var(--rosa); }
+
+.grafico__legenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafico__legenda li { display: flex; align-items: center; gap: 8px; }
+
+.relatorio__tabela-rolagem { overflow-x: auto; }
+.relatorio table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.relatorio th { background: var(--roxo); color: white; text-align: left; }
+.relatorio th:first-child { border-radius: 999px 0 0 999px; }
+.relatorio th:last-child { border-radius: 0 999px 999px 0; }
+.relatorio th, .relatorio td { padding: 10px 14px; }
+.relatorio tbody tr:nth-child(odd) td { background: var(--painel-suave); }
+.relatorio tbody tr:nth-child(odd) td:first-child { border-radius: 999px 0 0 999px; }
+.relatorio tbody tr:nth-child(odd) td:last-child { border-radius: 0 999px 999px 0; }
+
+.relatorio__alternativa { margin: 16px 0 24px; }
+.relatorio__alternativa summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--roxo); font-weight: 600; }
+
+.relatorio__resultado .relatorio__botao { background: var(--roxo); color: white; }
+.relatorio__resultado .relatorio__botao:hover:not(:disabled) { background: #3a3d80; }
+
+.relatorio a:focus-visible,
+.relatorio select:focus-visible,
+.relatorio__botao:focus-visible,
+.relatorio summary:focus-visible {
+  outline: 3px solid #f4a340;
+  outline-offset: 2px;
+}
+
+@media print {
+  .relatorio__voltar, .relatorio form, .relatorio__botao, .relatorio__aviso { display: none; }
+  .relatorio__painel { background: none; }
+}
