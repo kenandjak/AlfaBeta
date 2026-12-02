@@ -5,7 +5,7 @@ import './App.css'
 function Capa() {
   return (
     <div className="splash">
-      <Link to="/inicio" className="seta">→</Link>
+      <Link to="/perfil" className="seta">→</Link>
       <img src={logo} className="logo" alt="Kids Sabiá" />
       <p className="slogan">Seu ritmo, seu voo</p>
     </div>

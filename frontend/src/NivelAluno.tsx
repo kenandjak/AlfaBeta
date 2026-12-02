@@ -91,7 +91,7 @@ function NivelAluno() {
   return (
     <main className="nivel-aluno">
       <header className="nivel-aluno__topo">
-        <Link to="/inicio" className="relatorio__voltar" aria-label="Voltar">←</Link>
+        <Link to="/professor" className="relatorio__voltar" aria-label="Voltar">←</Link>
         <img src={logo} className="nivel-aluno__logo" alt="Kids Sabiá" />
       </header>
 

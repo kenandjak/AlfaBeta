@@ -22,6 +22,16 @@
   box-shadow: 0 8px 32px rgba(75, 79, 160, 0.12);
 }
 
+.inicio__trocar {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--roxo);
+  font-weight: 600;
+  text-decoration: none;
+}
+.inicio__trocar:hover { text-decoration: underline; }
+.inicio__trocar:focus-visible { outline: 3px solid #f4a340; outline-offset: 3px; border-radius: 6px; }
+
 .inicio__topo {
   display: flex;
   align-items: center;
