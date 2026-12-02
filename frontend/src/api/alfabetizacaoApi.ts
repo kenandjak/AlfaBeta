@@ -169,6 +169,22 @@ export function buscarAtividade(atividadeId: number) {
   return pedir<AtividadeComQuestoes>(`/api/atividades/${atividadeId}`);
 }
 
+export interface ProximaAtividade {
+  atividade: Atividade;
+  dificuldadeAnterior: number | null;
+  dificuldadeCalculada: number;
+  ultimoPercentualAcerto: number | null;
+  motivo: "sem_historico" | "acerto_alto" | "acerto_medio" | "acerto_baixo";
+  mensagem: string;
+}
+
+// US05: atividade sugerida com a dificuldade ajustada pelo último desempenho do aluno.
+export function buscarProximaAtividade(alunoId: number, professorId: number) {
+  return pedir<ProximaAtividade>(
+    `/api/alunos/${alunoId}/proxima-atividade?professorId=${professorId}`,
+  );
+}
+
 export function enviarRespostas(
   alunoId: number,
   professorId: number,

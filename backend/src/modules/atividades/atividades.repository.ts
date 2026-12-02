@@ -3,10 +3,12 @@ import type {
   AlunoParaSessao,
   Atividade,
   AtividadeCompleta,
+  AtividadeCandidata,
   AtividadesRepository,
   FiltroDeAtividades,
   NovaSessao,
   SessaoRegistrada,
+  UltimaSessaoNoNivel,
 } from "./atividades.tipos.js";
 
 function paraAtividade(linha: any): Atividade {
@@ -42,7 +44,9 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
     return resultado.rows.map(paraAtividade);
   }
 
-  async buscarAtividadeCompleta(atividadeId: number): Promise<AtividadeCompleta | null> {
+  async buscarAtividadeCompleta(
+    atividadeId: number,
+  ): Promise<AtividadeCompleta | null> {
     const atividade = await this.pool.query(
       `SELECT id, nivel_id, titulo, descricao, dificuldade, duracao_minutos
          FROM atividades
@@ -71,9 +75,18 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
   }
 
   async buscarAluno(alunoId: number): Promise<AlunoParaSessao | null> {
-    const resultado = await this.pool.query("SELECT id, professor_id FROM alunos WHERE id = $1", [alunoId]);
+    const resultado = await this.pool.query(
+      "SELECT id, professor_id, nivel_atual_id FROM alunos WHERE id = $1",
+      [alunoId],
+    );
     const linha = resultado.rows[0];
-    return linha ? { id: linha.id, professorId: linha.professor_id } : null;
+    return linha
+      ? {
+          id: linha.id,
+          professorId: linha.professor_id,
+          nivelAtualId: linha.nivel_atual_id,
+        }
+      : null;
   }
 
   // percentual_acerto é coluna gerada: não é enviado, só lido de volta.
@@ -83,7 +96,12 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
       `INSERT INTO sessoes_atividade (aluno_id, atividade_id, total_questoes, acertos)
        VALUES ($1, $2, $3, $4)
        RETURNING id, realizada_em, percentual_acerto`,
-      [sessao.alunoId, sessao.atividadeId, sessao.totalQuestoes, sessao.acertos],
+      [
+        sessao.alunoId,
+        sessao.atividadeId,
+        sessao.totalQuestoes,
+        sessao.acertos,
+      ],
     );
     const linha = resultado.rows[0];
     return {
@@ -92,5 +110,49 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
       realizadaEm: linha.realizada_em.toISOString(),
       percentualAcerto: Number(linha.percentual_acerto),
     };
+  }
+
+  // Usa idx_sessoes_aluno_data. O JOIN com atividades restringe ao nível atual do aluno.
+  async buscarUltimaSessaoNoNivel(
+    alunoId: number,
+    nivelId: number,
+  ): Promise<UltimaSessaoNoNivel | null> {
+    const resultado = await this.pool.query(
+      `SELECT s.percentual_acerto, a.dificuldade, s.realizada_em
+         FROM sessoes_atividade s
+         JOIN atividades a ON a.id = s.atividade_id
+        WHERE s.aluno_id = $1 AND a.nivel_id = $2
+        ORDER BY s.realizada_em DESC, s.id DESC
+        LIMIT 1`,
+      [alunoId, nivelId],
+    );
+    const linha = resultado.rows[0];
+    if (!linha) return null;
+    return {
+      percentualAcerto: Number(linha.percentual_acerto),
+      dificuldade: linha.dificuldade,
+      realizadaEm: linha.realizada_em.toISOString(),
+    };
+  }
+
+  async listarCandidatas(
+    alunoId: number,
+    nivelId: number,
+    dificuldade: number,
+  ): Promise<AtividadeCandidata[]> {
+    const resultado = await this.pool.query(
+      `SELECT a.id, a.nivel_id, a.titulo, a.descricao, a.dificuldade, a.duracao_minutos,
+              (SELECT max(s.realizada_em)
+                 FROM sessoes_atividade s
+                WHERE s.aluno_id = $1 AND s.atividade_id = a.id) AS ultima_vez
+         FROM atividades a
+        WHERE a.ativa AND a.nivel_id = $2 AND a.dificuldade = $3
+        ORDER BY a.id`,
+      [alunoId, nivelId, dificuldade],
+    );
+    return resultado.rows.map((linha) => ({
+      atividade: paraAtividade(linha),
+      ultimaVezFeita: linha.ultima_vez ? linha.ultima_vez.toISOString() : null,
+    }));
   }
 }

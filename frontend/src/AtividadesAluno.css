@@ -1,21 +1,104 @@
 /* Reaproveita o visual de RelatorioAluno.css (classes "relatorio__*"). */
-.atividade { margin-top: 8px; }
-.atividade__progresso { font-weight: 600; color: var(--roxo); }
-.atividade__enunciado { font-size: 1.3rem; font-weight: 700; margin: 12px 0 20px; }
-.atividade__opcoes, .atividade__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.atividade {
+  margin-top: 8px;
+}
+.atividade__progresso {
+  font-weight: 600;
+  color: var(--roxo);
+}
+.atividade__enunciado {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 12px 0 20px;
+}
+.atividade__opcoes,
+.atividade__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
 .atividade__opcao {
-  width: 100%; min-height: 64px; border: 2px solid var(--roxo); border-radius: 24px;
-  background: white; color: var(--roxo); font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer;
+  width: 100%;
+  min-height: 64px;
+  border: 2px solid var(--roxo);
+  border-radius: 24px;
+  background: white;
+  color: var(--roxo);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
 }
-.atividade__opcao:hover:not(:disabled) { background: var(--roxo); color: white; }
-.atividade__opcao:focus-visible, .atividade__cartao:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
-.atividade__estrelas { font-size: 3rem; line-height: 1; margin: 8px 0; color: #b86a00; }
-.atividade__gabarito { padding-left: 24px; }
-.atividade__gabarito li { margin-bottom: 8px; }
+.atividade__opcao:hover:not(:disabled) {
+  background: var(--roxo);
+  color: white;
+}
+.atividade__opcao:focus-visible,
+.atividade__cartao:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 2px;
+}
+.atividade__estrelas {
+  font-size: 3rem;
+  line-height: 1;
+  margin: 8px 0;
+  color: #b86a00;
+}
+.atividade__gabarito {
+  padding-left: 24px;
+}
+.atividade__gabarito li {
+  margin-bottom: 8px;
+}
 .atividade__cartao {
-  width: 100%; min-height: 64px; padding: 12px 20px; display: flex; flex-direction: column; gap: 4px;
-  text-align: left; border: 2px solid var(--painel); border-radius: 20px; background: var(--painel-suave);
-  color: var(--texto); font: inherit; cursor: pointer;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  border: 2px solid var(--painel);
+  border-radius: 20px;
+  background: var(--painel-suave);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
 }
-.atividade__cartao:hover:not(:disabled) { border-color: var(--roxo); }
-.atividade__cartao-titulo { font-weight: 700; color: var(--roxo); font-size: 1.1rem; }
+.atividade__cartao:hover:not(:disabled) {
+  border-color: var(--roxo);
+}
+.atividade__cartao-titulo {
+  font-weight: 700;
+  color: var(--roxo);
+  font-size: 1.1rem;
+}
+
+.atividade__ajuste {
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--painel-suave);
+  color: var(--texto);
+}
+.atividade__sugestao {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 2px solid var(--roxo);
+  border-radius: 20px;
+  background: var(--painel-suave);
+}
+.atividade__sugestao p {
+  margin: 0 0 8px;
+}
+.atividade__sugestao-titulo {
+  font-weight: 700;
+  color: var(--roxo);
+  font-size: 1.1rem;
+}
+.atividade__selo {
+  color: #b86a00;
+  font-weight: 700;
+}

@@ -15,19 +15,22 @@
 .slogan {
   margin-top: 8px;
   color: #a6a6a6;
-  font-family: 'Itim', sans-serif;
+  font-family: "Itim", sans-serif;
   font-size: 14px;
 }
 
-.seta {
-  position: absolute;
-  top: 20px;
-  right: 20px;
+.botao-entrar {
+  margin-top: 30px;
+  padding: 12px 45px;
+  background-color: #5495c9;
+  color: white;
+  font-family: "Itim", sans-serif;
   font-size: 18px;
   text-decoration: none;
-  color: #5495C9;
+  border-radius: 25px;
+  transition: background-color 0.3s;
 }
 
-.seta:hover {
-   color: #0a426f;
+.botao-entrar:hover {
+  background-color: #0a426f;
 }

@@ -35,6 +35,19 @@ export interface FiltroDeAtividades {
 export interface AlunoParaSessao {
   id: number;
   professorId: number;
+  nivelAtualId: number;
+}
+
+// Última sessão do aluno em atividades do nível atual (base da US05).
+export interface UltimaSessaoNoNivel {
+  percentualAcerto: number; // 0 a 100
+  dificuldade: number; // dificuldade da atividade que ele fez
+  realizadaEm: string; // ISO 8601
+}
+
+export interface AtividadeCandidata {
+  atividade: Atividade;
+  ultimaVezFeita: string | null; // ISO 8601; null = o aluno nunca fez esta atividade
 }
 
 export interface NovaSessao {
@@ -55,7 +68,20 @@ export interface AtividadesRepository {
   // Só atividades ativas.
   listarAtividades(filtro: FiltroDeAtividades): Promise<Atividade[]>;
   // null se não existir ou estiver inativa. Traz as questões com gabarito, em ordem.
-  buscarAtividadeCompleta(atividadeId: number): Promise<AtividadeCompleta | null>;
+  buscarAtividadeCompleta(
+    atividadeId: number,
+  ): Promise<AtividadeCompleta | null>;
   buscarAluno(alunoId: number): Promise<AlunoParaSessao | null>;
   registrarSessao(sessao: NovaSessao): Promise<SessaoRegistrada>;
+  // US05: só sessões de atividades do nível informado. null = ainda não fez nenhuma neste nível.
+  buscarUltimaSessaoNoNivel(
+    alunoId: number,
+    nivelId: number,
+  ): Promise<UltimaSessaoNoNivel | null>;
+  // US05: atividades ativas do nível com a dificuldade pedida, mais a última vez que ESTE aluno fez cada uma.
+  listarCandidatas(
+    alunoId: number,
+    nivelId: number,
+    dificuldade: number,
+  ): Promise<AtividadeCandidata[]>;
 }

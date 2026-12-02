@@ -32,29 +32,21 @@ function SelecaoPerfil() {
   return (
     <div className="perfil">
       <main className="perfil__painel">
-
         {/* Cabeçalho da página */}
         <header className="perfil__topo">
-          <img
-            src={logo}
-            className="perfil__logo"
-            alt="Kids Sabiá"
-          />
+          <img src={logo} className="perfil__logo" alt="Kids Sabiá" />
 
-          <h1>Olá! Como deseja acessar o KidsSábia?</h1>
+          <h1>Olá! Como deseja acessar o Kids Sabiá?</h1>
         </header>
 
         {/* Opções de acesso */}
         <ul className="perfil__opcoes">
-
           {perfis.map((perfil) => (
             <li key={perfil.para}>
-
               <Link
                 to={perfil.para}
                 className={`perfil__cartao perfil__cartao--${perfil.cor}`}
               >
-
                 {/* Imagem do perfil */}
                 <img
                   src={perfil.imagem}
@@ -62,23 +54,14 @@ function SelecaoPerfil() {
                   alt={perfil.alt}
                 />
 
-                <span className="perfil__titulo">
-                  {perfil.titulo}
-                </span>
+                <span className="perfil__titulo">{perfil.titulo}</span>
 
-                <span className="perfil__descricao">
-                  {perfil.descricao}
-                </span>
+                <span className="perfil__descricao">{perfil.descricao}</span>
 
-                <span className="perfil__acessar">
-                  {perfil.acesso}
-                </span>
-
+                <span className="perfil__acessar">{perfil.acesso}</span>
               </Link>
-
             </li>
           ))}
-
         </ul>
       </main>
     </div>

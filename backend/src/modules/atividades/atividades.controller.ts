@@ -24,7 +24,11 @@ export function criarRotasDeAtividades(service: AtividadesService): Router {
 
   // Questões SEM o gabarito.
   rotas.get("/atividades/:atividadeId", async (req, res) => {
-    res.json(await service.obterAtividade(lerInteiroPositivo(req.params.atividadeId, "a atividade")));
+    res.json(
+      await service.obterAtividade(
+        lerInteiroPositivo(req.params.atividadeId, "a atividade"),
+      ),
+    );
   });
 
   // Corpo: { professorId, atividadeId, respostas: [{ questaoId, opcaoEscolhida }] }
@@ -39,10 +43,22 @@ export function criarRotasDeAtividades(service: AtividadesService): Router {
       atividadeId: lerInteiroPositivo(corpo.atividadeId, "a atividade"),
       respostas: corpo.respostas.map((resposta: any) => ({
         questaoId: lerInteiroPositivo(resposta?.questaoId, "a questão"),
-        opcaoEscolhida: lerInteiroPositivo(resposta?.opcaoEscolhida, "a opção escolhida"),
+        opcaoEscolhida: lerInteiroPositivo(
+          resposta?.opcaoEscolhida,
+          "a opção escolhida",
+        ),
       })),
     });
     res.status(201).json(resultado);
+  });
+
+  // US05. GET /api/alunos/:alunoId/proxima-atividade?professorId=1
+  rotas.get("/alunos/:alunoId/proxima-atividade", async (req, res) => {
+    const sugestao = await service.sugerirProximaAtividade({
+      alunoId: lerInteiroPositivo(req.params.alunoId, "o aluno"),
+      professorId: lerInteiroPositivo(req.query.professorId, "o professor"),
+    });
+    res.set("Cache-Control", "no-store").json(sugestao);
   });
 
   return rotas;
