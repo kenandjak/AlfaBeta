@@ -143,7 +143,7 @@ function RelatorioAluno() {
   return (
     <main className="relatorio">
       <header className="relatorio__topo">
-        <Link to="/inicio" className="relatorio__voltar" aria-label="Voltar">
+        <Link to="/professor" className="relatorio__voltar" aria-label="Voltar">
           ←
         </Link>
         <img src={logo} className="relatorio__logo" alt="Kids Sabiá" />
