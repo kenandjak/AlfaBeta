@@ -12,7 +12,6 @@ export const NIVEIS: Nivel[] = [
   { id: 4, nome: "Alfabético" },
 ];
 
-// Repositório de mentira para testar o relatório sem banco de dados.
 export class RepositorioRelatorioEmMemoria implements RelatoriosRepository {
   private alunos = new Map<number, AlunoParaRelatorio>();
   private historicos = new Map<number, RegistroDoHistorico[]>();
@@ -30,7 +29,9 @@ export class RepositorioRelatorioEmMemoria implements RelatoriosRepository {
     return this.alunos.get(alunoId) ?? null;
   }
 
-  async listarHistoricoDoAluno(alunoId: number): Promise<RegistroDoHistorico[]> {
+  async listarHistoricoDoAluno(
+    alunoId: number,
+  ): Promise<RegistroDoHistorico[]> {
     return this.historicos.get(alunoId) ?? [];
   }
 }

@@ -90,7 +90,6 @@ function RelatorioAluno() {
       texto: "Gerando o relatório… isso leva poucos segundos.",
     });
     try {
-      // O progresso é um complemento: se ele falhar, o relatório continua aparecendo.
       const [resultado, resultadoProgresso] = await Promise.all([
         buscarRelatorio(Number(alunoId), Number(professorId)),
         buscarProgresso(Number(alunoId), Number(professorId)).catch(() => null),

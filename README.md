@@ -55,15 +55,20 @@ defina `VITE_API_URL` (veja `frontend/.env.example`).
 
 ## API
 
-| Método | Rota | Descrição |
-| --- | --- | --- |
-| GET | `/api/health` | Verifica se a API está no ar |
-| GET | `/api/niveis` | Lista os níveis de alfabetização |
-| GET | `/api/professores` | Lista os professores |
-| GET | `/api/professores/:professorId/alunos` | Alunos de um professor |
-| POST | `/api/alunos/:alunoId/niveis` | Registra mudança de nível do aluno |
-| GET | `/api/alunos/:alunoId/relatorio?professorId=` | Dados do relatório de progresso (JSON) |
-| GET | `/api/alunos/:alunoId/relatorio.pdf?professorId=` | Relatório de progresso em PDF |
+| Método | Rota                                                  | Descrição                                                                        |
+| ------ | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
+| GET    | `/api/health`                                         | Verifica se a API está no ar                                                     |
+| GET    | `/api/niveis`                                         | Lista os níveis de alfabetização                                                 |
+| GET    | `/api/professores`                                    | Lista os professores                                                             |
+| GET    | `/api/professores/:professorId/alunos`                | Alunos de um professor                                                           |
+| POST   | `/api/alunos/:alunoId/niveis`                         | Registra mudança de nível do aluno                                               |
+| GET    | `/api/alunos/:alunoId/relatorio?professorId=`         | Dados do relatório de progresso (JSON)                                           |
+| GET    | `/api/alunos/:alunoId/relatorio.pdf?professorId=`     | Relatório de progresso em PDF                                                    |
+| GET    | `/api/alunos/:alunoId/progresso?professorId=`         | Define e calcula o progresso do aluno nos últimos 7 dias (US07)                  |
+| GET    | `/api/atividades?nivelId=&dificuldade=`               | Lista atividades ativas, com filtros opcionais (US04)                            |
+| GET    | `/api/atividades/:atividadeId`                        | Atividade com as questões, sem o gabarito (US04)                                 |
+| POST   | `/api/alunos/:alunoId/sessoes`                        | Envia as respostas; o servidor corrige, grava a sessão e devolve estrelas (US04) |
+| GET    | `/api/alunos/:alunoId/proxima-atividade?professorId=` | Sugere a próxima atividade com a dificuldade ajustada (US05)                     |
 
 ## Relatório individual de progresso em PDF
 
@@ -86,6 +91,22 @@ O professor escolhe um aluno e exporta um PDF com a evolução dos últimos 3 me
     (licença SIL Open Font License).
 
 Se trocar a logo no frontend, copie o novo arquivo também para `backend/assets/logo.png`.
+
+## Ajuste automático de dificuldade (US05)
+
+Regra única, em `calcularNovaDificuldade` (`backend/src/modules/atividades/atividades.service.ts`).
+Ela olha o acerto da **última sessão do aluno em atividades do nível atual**:
+
+| Acerto da última sessão | Dificuldade da próxima atividade |
+| ----------------------- | -------------------------------- |
+| 80% ou mais             | sobe 1                           |
+| de 50% a 79%            | mantém                           |
+| menos de 50%            | desce 1                          |
+
+A dificuldade fica sempre entre 1 e 3, e quem ainda não fez nenhuma atividade do nível começa em 1.
+Se o aluno mudou de nível, as sessões do nível antigo são ignoradas. Entre atividades da mesma dificuldade,
+vem primeiro a que o aluno nunca fez e depois a feita há mais tempo. No painel do aluno, a tela
+`AtividadesAluno.tsx` mostra a atividade sugerida e o botão "Próxima atividade".
 
 ## Licença
 

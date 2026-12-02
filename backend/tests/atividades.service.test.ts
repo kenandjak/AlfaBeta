@@ -22,7 +22,7 @@ describe("AtividadesService", () => {
     repositorio.adicionarAtividade(atividadeExemplo(1, 1, 1));
     repositorio.adicionarAtividade(atividadeExemplo(2, 1, 2));
     repositorio.adicionarAtividade(atividadeExemplo(3, 2, 1));
-    repositorio.adicionarAtividade(atividadeExemplo(4, 1, 1), false); // inativa
+    repositorio.adicionarAtividade(atividadeExemplo(4, 1, 1), false);
     repositorio.adicionarAluno({ id: 1, professorId: 1, nivelAtualId: 1 });
     service = new AtividadesService(repositorio);
   });

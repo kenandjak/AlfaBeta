@@ -15,7 +15,6 @@ const NIVEIS: Nivel[] = [
   { id: 4, nome: "Alfabético" },
 ];
 
-// Repositório de mentira para testar as regras sem banco de dados.
 export class RepositorioEmMemoria implements AlunosRepository {
   readonly historico: RegistroDeNivel[] = [];
   private nivelAtualPorAluno = new Map<number, number>();
@@ -34,7 +33,9 @@ export class RepositorioEmMemoria implements AlunosRepository {
     return [{ id: 1, nome: "Professora Teste" }];
   }
 
-  async listarAlunosDoProfessor(professorId: number): Promise<AlunoComNivelAtual[]> {
+  async listarAlunosDoProfessor(
+    professorId: number,
+  ): Promise<AlunoComNivelAtual[]> {
     return [...this.professorPorAluno]
       .filter(([, dono]) => dono === professorId)
       .map(([alunoId]) => ({
@@ -51,9 +52,15 @@ export class RepositorioEmMemoria implements AlunosRepository {
     return { id: alunoId, professorId, nivelAtualId };
   }
 
-  async registrarMudancaDeNivel(registro: NovoRegistroDeNivel): Promise<RegistroDeNivel> {
+  async registrarMudancaDeNivel(
+    registro: NovoRegistroDeNivel,
+  ): Promise<RegistroDeNivel> {
     this.nivelAtualPorAluno.set(registro.alunoId, registro.nivelNovoId);
-    const salvo = { ...registro, id: this.historico.length + 1, alteradoEm: new Date().toISOString() };
+    const salvo = {
+      ...registro,
+      id: this.historico.length + 1,
+      alteradoEm: new Date().toISOString(),
+    };
     this.historico.push(salvo);
     return salvo;
   }

@@ -4,7 +4,6 @@ import imagemProfessor from "./assets/professora.png";
 import imagemAluno from "./assets/aluno.png";
 import "./SelecaoPerfil.css";
 
-// Opções de acesso disponíveis
 const perfis = [
   {
     para: "/professor",
@@ -32,14 +31,12 @@ function SelecaoPerfil() {
   return (
     <div className="perfil">
       <main className="perfil__painel">
-        {/* Cabeçalho da página */}
         <header className="perfil__topo">
           <img src={logo} className="perfil__logo" alt="Kids Sabiá" />
 
           <h1>Olá! Como deseja acessar o Kids Sabiá?</h1>
         </header>
 
-        {/* Opções de acesso */}
         <ul className="perfil__opcoes">
           {perfis.map((perfil) => (
             <li key={perfil.para}>
@@ -47,7 +44,6 @@ function SelecaoPerfil() {
                 to={perfil.para}
                 className={`perfil__cartao perfil__cartao--${perfil.cor}`}
               >
-                {/* Imagem do perfil */}
                 <img
                   src={perfil.imagem}
                   className="perfil__imagem"

@@ -3,7 +3,6 @@ import { ErroDeNegocio } from "../../shared/errors/erro-de-negocio.js";
 import { lerInteiroPositivo } from "../../shared/validacao/ler-inteiro-positivo.js";
 import type { AtividadesService } from "./atividades.service.js";
 
-// Parâmetro opcional da URL: ausente (ou vazio) vira undefined; presente precisa ser válido.
 function lerOpcional(valor: unknown, nomeDoCampo: string): number | undefined {
   if (valor === undefined || valor === "") return undefined;
   return lerInteiroPositivo(valor, nomeDoCampo);
@@ -12,7 +11,6 @@ function lerOpcional(valor: unknown, nomeDoCampo: string): number | undefined {
 export function criarRotasDeAtividades(service: AtividadesService): Router {
   const rotas = Router();
 
-  // GET /api/atividades?nivelId=2&dificuldade=1
   rotas.get("/atividades", async (req, res) => {
     res.json(
       await service.listarAtividades({
@@ -22,7 +20,6 @@ export function criarRotasDeAtividades(service: AtividadesService): Router {
     );
   });
 
-  // Questões SEM o gabarito.
   rotas.get("/atividades/:atividadeId", async (req, res) => {
     res.json(
       await service.obterAtividade(
@@ -31,7 +28,6 @@ export function criarRotasDeAtividades(service: AtividadesService): Router {
     );
   });
 
-  // Corpo: { professorId, atividadeId, respostas: [{ questaoId, opcaoEscolhida }] }
   rotas.post("/alunos/:alunoId/sessoes", async (req, res) => {
     const corpo = req.body ?? {};
     if (!Array.isArray(corpo.respostas) || corpo.respostas.length === 0) {
@@ -52,7 +48,6 @@ export function criarRotasDeAtividades(service: AtividadesService): Router {
     res.status(201).json(resultado);
   });
 
-  // US05. GET /api/alunos/:alunoId/proxima-atividade?professorId=1
   rotas.get("/alunos/:alunoId/proxima-atividade", async (req, res) => {
     const sugestao = await service.sugerirProximaAtividade({
       alunoId: lerInteiroPositivo(req.params.alunoId, "o aluno"),

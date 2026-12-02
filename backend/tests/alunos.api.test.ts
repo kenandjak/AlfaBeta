@@ -11,7 +11,6 @@ import { RepositorioAtividadesEmMemoria } from "./repositorio-atividades-em-memo
 import { RepositorioProgressoEmMemoria } from "./repositorio-progresso-em-memoria.js";
 import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.js";
 
-// Sobe a API de verdade (Express), mas com o repositório em memória.
 describe("API de níveis de alfabetização", () => {
   const repositorio = new RepositorioEmMemoria();
   let servidor: Server;

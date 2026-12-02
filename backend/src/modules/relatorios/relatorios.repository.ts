@@ -1,6 +1,10 @@
 import type { Pool } from "pg";
 import type { Nivel } from "../alunos/alunos.tipos.js";
-import type { AlunoParaRelatorio, RegistroDoHistorico, RelatoriosRepository } from "./relatorios.tipos.js";
+import type {
+  AlunoParaRelatorio,
+  RegistroDoHistorico,
+  RelatoriosRepository,
+} from "./relatorios.tipos.js";
 
 export class RelatoriosRepositoryPostgres implements RelatoriosRepository {
   private readonly pool: Pool;
@@ -10,7 +14,9 @@ export class RelatoriosRepositoryPostgres implements RelatoriosRepository {
   }
 
   async listarNiveis(): Promise<Nivel[]> {
-    const resultado = await this.pool.query<Nivel>("SELECT id, nome FROM niveis_alfabetizacao ORDER BY id");
+    const resultado = await this.pool.query<Nivel>(
+      "SELECT id, nome FROM niveis_alfabetizacao ORDER BY id",
+    );
     return resultado.rows;
   }
 
@@ -33,11 +39,9 @@ export class RelatoriosRepositoryPostgres implements RelatoriosRepository {
     };
   }
 
-  // Usa o índice idx_historico_nivel_aluno. O histórico de um aluno é pequeno
-  // (uma linha por mudança de nível), então buscamos tudo e o Service recorta
-  // a janela de 3 meses — precisamos do último registro ANTES da janela para
-  // saber em que nível o aluno começou o período.
-  async listarHistoricoDoAluno(alunoId: number): Promise<RegistroDoHistorico[]> {
+  async listarHistoricoDoAluno(
+    alunoId: number,
+  ): Promise<RegistroDoHistorico[]> {
     const resultado = await this.pool.query(
       `SELECT nivel_anterior_id, nivel_novo_id, alterado_em
          FROM historico_nivel

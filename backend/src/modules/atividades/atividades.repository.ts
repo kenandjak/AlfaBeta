@@ -29,8 +29,6 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
     this.pool = pool;
   }
 
-  // Usa o índice parcial idx_atividades_nivel_dificuldade (WHERE ativa).
-  // Filtro ausente = null, e "$1::smallint IS NULL" ignora a condição.
   async listarAtividades(filtro: FiltroDeAtividades): Promise<Atividade[]> {
     const resultado = await this.pool.query(
       `SELECT id, nivel_id, titulo, descricao, dificuldade, duracao_minutos
@@ -68,7 +66,7 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
         id: linha.id,
         ordem: linha.ordem,
         enunciado: linha.enunciado,
-        opcoes: linha.opcoes, // text[] do PostgreSQL já chega como array de strings
+        opcoes: linha.opcoes,
         respostaCorreta: linha.resposta_correta,
       })),
     };
@@ -89,8 +87,6 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
       : null;
   }
 
-  // percentual_acerto é coluna gerada: não é enviado, só lido de volta.
-  // numeric vem como texto no pg, por isso o Number().
   async registrarSessao(sessao: NovaSessao): Promise<SessaoRegistrada> {
     const resultado = await this.pool.query(
       `INSERT INTO sessoes_atividade (aluno_id, atividade_id, total_questoes, acertos)
@@ -112,7 +108,6 @@ export class AtividadesRepositoryPostgres implements AtividadesRepository {
     };
   }
 
-  // Usa idx_sessoes_aluno_data. O JOIN com atividades restringe ao nível atual do aluno.
   async buscarUltimaSessaoNoNivel(
     alunoId: number,
     nivelId: number,

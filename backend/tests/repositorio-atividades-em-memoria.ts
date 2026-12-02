@@ -8,7 +8,6 @@ import type {
   UltimaSessaoNoNivel,
 } from "../src/modules/atividades/atividades.tipos.js";
 
-// Repositório de mentira para testar atividades sem banco de dados.
 export class RepositorioAtividadesEmMemoria implements AtividadesRepository {
   private atividades: (AtividadeCompleta & { ativa: boolean })[] = [];
   private alunos = new Map<number, AlunoParaSessao>();
@@ -22,7 +21,6 @@ export class RepositorioAtividadesEmMemoria implements AtividadesRepository {
     this.alunos.set(aluno.id, aluno);
   }
 
-  // Cria uma sessão antiga já pronta (para testar o ajuste de dificuldade).
   adicionarSessao(
     alunoId: number,
     atividadeId: number,
@@ -114,7 +112,6 @@ export class RepositorioAtividadesEmMemoria implements AtividadesRepository {
     return this.alunos.get(alunoId) ?? null;
   }
 
-  // Imita a coluna gerada percentual_acerto do banco.
   async registrarSessao(sessao: NovaSessao): Promise<SessaoRegistrada> {
     const registrada = {
       ...sessao,
@@ -128,7 +125,6 @@ export class RepositorioAtividadesEmMemoria implements AtividadesRepository {
   }
 }
 
-// Atividade de exemplo: 3 questões, gabarito = opção 1, 2 e 3.
 export function atividadeExemplo(
   id = 1,
   nivelId = 1,

@@ -6,18 +6,11 @@ import type {
   FiltroDeAtividades,
 } from "./atividades.tipos.js";
 
-// Mesmos limites dos CHECK das tabelas niveis_alfabetizacao e atividades.
 const NIVEL_MINIMO = 1;
 const NIVEL_MAXIMO = 4;
 const DIFICULDADE_MINIMA = 1;
 const DIFICULDADE_MAXIMA = 3;
 
-// ---- US05: AJUSTE AUTOMÁTICO DE DIFICULDADE (regra em um único lugar) ----
-// Olha o acerto da ÚLTIMA sessão do aluno em atividades do nível atual:
-//   80% ou mais  -> dificuldade sobe 1
-//   50% a 79%    -> mantém
-//   menos de 50% -> desce 1
-// O resultado fica sempre entre 1 e 3. Sem sessão neste nível, começa em 1.
 export const ACERTO_PARA_SUBIR = 80;
 export const ACERTO_PARA_MANTER = 50;
 
@@ -53,15 +46,13 @@ const STATUS_DADO_INVALIDO = 400;
 const STATUS_SEM_PERMISSAO = 403;
 const STATUS_NAO_ENCONTRADO = 404;
 
-// ---- GAMIFICAÇÃO: estrelas por desempenho ----
-// Toda atividade concluída rende ao menos 1 estrela: a criança é recompensada por terminar.
 export const ESTRELAS_MAXIMAS = 3;
 const ACERTO_PARA_3_ESTRELAS = 80;
 const ACERTO_PARA_2_ESTRELAS = 50;
 
 export interface RespostaDoAluno {
   questaoId: number;
-  opcaoEscolhida: number; // posição, começando em 1
+  opcaoEscolhida: number;
 }
 
 export interface PedidoDeSessao {
@@ -177,8 +168,6 @@ export class AtividadesService {
     return this.repositorio.listarAtividades(filtro);
   }
 
-  // Devolve a atividade SEM o gabarito: quem monta o objeto escolhe os campos um a um,
-  // então um campo novo na questão nunca vaza por acidente.
   async obterAtividade(atividadeId: number): Promise<AtividadeParaAluno> {
     const atividade =
       await this.repositorio.buscarAtividadeCompleta(atividadeId);
@@ -204,7 +193,6 @@ export class AtividadesService {
     };
   }
 
-  // O servidor corrige: o cliente manda só "qual opção escolhi em cada questão".
   async registrarSessao(pedido: PedidoDeSessao): Promise<ResultadoDaSessao> {
     const aluno = await this.repositorio.buscarAluno(pedido.alunoId);
     if (!aluno) {
@@ -289,9 +277,6 @@ export class AtividadesService {
     };
   }
 
-  // US05: escolhe a próxima atividade do nível atual com a dificuldade ajustada.
-  // Entre atividades da mesma dificuldade, prefere as que o aluno nunca fez e depois a que ele
-  // fez há mais tempo; em empate, a de menor id.
   async sugerirProximaAtividade(
     pedido: PedidoDeProximaAtividade,
   ): Promise<ProximaAtividade> {
@@ -306,8 +291,6 @@ export class AtividadesService {
       );
     }
 
-    // Só conta a última sessão do NÍVEL ATUAL: se o aluno acabou de mudar de nível,
-    // a dificuldade do nível antigo não significa nada no novo e ele recomeça em 1.
     const ultima = await this.repositorio.buscarUltimaSessaoNoNivel(
       aluno.id,
       aluno.nivelAtualId,

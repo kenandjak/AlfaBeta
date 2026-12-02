@@ -31,7 +31,9 @@ export class AlunosRepositoryPostgres implements AlunosRepository {
     return resultado.rows;
   }
 
-  async listarAlunosDoProfessor(professorId: number): Promise<AlunoComNivelAtual[]> {
+  async listarAlunosDoProfessor(
+    professorId: number,
+  ): Promise<AlunoComNivelAtual[]> {
     const resultado = await this.pool.query(
       `SELECT a.id, a.nome, n.id AS nivel_id, n.nome AS nivel_nome
          FROM alunos a
@@ -61,15 +63,13 @@ export class AlunosRepositoryPostgres implements AlunosRepository {
     };
   }
 
-  // Atualiza o nível atual e grava o histórico na mesma transação:
-  // ou os dois acontecem, ou nenhum.
-  async registrarMudancaDeNivel(registro: NovoRegistroDeNivel): Promise<RegistroDeNivel> {
+  async registrarMudancaDeNivel(
+    registro: NovoRegistroDeNivel,
+  ): Promise<RegistroDeNivel> {
     const conexao = await this.pool.connect();
     try {
       await conexao.query("BEGIN");
 
-      // O "AND nivel_atual_id = anterior" evita sobrescrever uma mudança feita
-      // por outra pessoa entre a leitura do aluno e esta gravação.
       const atualizacao = await conexao.query(
         "UPDATE alunos SET nivel_atual_id = $1 WHERE id = $2 AND nivel_atual_id = $3",
         [registro.nivelNovoId, registro.alunoId, registro.nivelAnteriorId],
@@ -97,7 +97,11 @@ export class AlunosRepositoryPostgres implements AlunosRepository {
 
       await conexao.query("COMMIT");
       const linha = historico.rows[0];
-      return { ...registro, id: linha.id, alteradoEm: linha.alterado_em.toISOString() };
+      return {
+        ...registro,
+        id: linha.id,
+        alteradoEm: linha.alterado_em.toISOString(),
+      };
     } catch (erro) {
       await conexao.query("ROLLBACK");
       throw erro;

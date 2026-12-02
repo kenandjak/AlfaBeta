@@ -23,9 +23,10 @@ export class ProgressoRepositoryPostgres implements ProgressoRepository {
     return { id: linha.id, nome: linha.nome, professorId: linha.professor_id };
   }
 
-  // Usa o índice idx_sessoes_aluno_data. O pg devolve colunas numeric como TEXTO
-  // ("66.67"), por isso a conversão com Number().
-  async listarSessoesDesde(alunoId: number, desde: Date): Promise<SessaoRecente[]> {
+  async listarSessoesDesde(
+    alunoId: number,
+    desde: Date,
+  ): Promise<SessaoRecente[]> {
     const resultado = await this.pool.query(
       `SELECT realizada_em, percentual_acerto
          FROM sessoes_atividade
@@ -39,8 +40,10 @@ export class ProgressoRepositoryPostgres implements ProgressoRepository {
     }));
   }
 
-  // Usa o índice idx_historico_nivel_aluno.
-  async listarMudancasDeNivelDesde(alunoId: number, desde: Date): Promise<MudancaDeNivelRecente[]> {
+  async listarMudancasDeNivelDesde(
+    alunoId: number,
+    desde: Date,
+  ): Promise<MudancaDeNivelRecente[]> {
     const resultado = await this.pool.query(
       `SELECT nivel_anterior_id, nivel_novo_id, alterado_em
          FROM historico_nivel

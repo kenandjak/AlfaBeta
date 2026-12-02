@@ -10,7 +10,6 @@ import { criarRotasDeProgresso } from "./modules/progresso/progresso.controller.
 import type { ProgressoService } from "./modules/progresso/progresso.service.js";
 import { tratarErros } from "./shared/errors/tratar-erros.js";
 
-// disponivel em http://localhost:3000/api/health
 export function criarApp(
   alunosService: AlunosService,
   relatoriosService: RelatoriosService,

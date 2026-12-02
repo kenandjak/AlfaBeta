@@ -33,11 +33,12 @@ export interface RegistroDeNivel extends NovoRegistroDeNivel {
   alteradoEm: string;
 }
 
-// O Service conhece só este contrato; o PostgreSQL fica escondido atrás dele.
 export interface AlunosRepository {
   listarNiveis(): Promise<Nivel[]>;
   listarProfessores(): Promise<Professor[]>;
   listarAlunosDoProfessor(professorId: number): Promise<AlunoComNivelAtual[]>;
   buscarAluno(alunoId: number): Promise<AlunoParaValidacao | null>;
-  registrarMudancaDeNivel(registro: NovoRegistroDeNivel): Promise<RegistroDeNivel>;
+  registrarMudancaDeNivel(
+    registro: NovoRegistroDeNivel,
+  ): Promise<RegistroDeNivel>;
 }

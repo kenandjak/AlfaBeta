@@ -11,7 +11,7 @@ import { RepositorioAtividadesEmMemoria } from "./repositorio-atividades-em-memo
 import { RepositorioProgressoEmMemoria } from "./repositorio-progresso-em-memoria.js";
 import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.js";
 
-const LIMITE_EM_MS = 5000; // critério de aceite: gerar em até 5 segundos
+const LIMITE_EM_MS = 5000;
 
 describe("API do relatório individual de progresso", () => {
   const repositorio = new RepositorioRelatorioEmMemoria();

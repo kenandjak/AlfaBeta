@@ -48,8 +48,6 @@ function AtividadesAluno() {
       .catch((e) => setErro(textoDoErro(e)));
   }, []);
 
-  // A sugestão (US05) é opcional: se faltar atividade na dificuldade calculada (404),
-  // a lista continua funcionando normalmente.
   async function carregarSugestao(idDoAluno: number, idDoProfessor: number) {
     try {
       setSugestao(await buscarProximaAtividade(idDoAluno, idDoProfessor));
@@ -66,7 +64,6 @@ function AtividadesAluno() {
     setAvisoDeAjuste(null);
   }
 
-  // Volta para a lista do MESMO aluno e atualiza a sugestão com o resultado que acabou de sair.
   function voltarParaEscolha() {
     limparAtividade();
     if (alunoId && professorId)
@@ -137,14 +134,12 @@ function AtividadesAluno() {
         ),
       );
     } catch (e) {
-      // As respostas ficam guardadas: a criança não perde o que fez e pode tentar enviar de novo.
       setErro(`Não foi possível enviar as respostas. ${textoDoErro(e)}`);
     } finally {
       setOcupado(false);
     }
   }
 
-  // Pede ao servidor a próxima atividade (já com a dificuldade ajustada) e começa.
   async function comecarSugerida(atual: ProximaAtividade | null = null) {
     setErro(null);
     setOcupado(true);

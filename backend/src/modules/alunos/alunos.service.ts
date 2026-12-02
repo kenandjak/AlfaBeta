@@ -1,7 +1,6 @@
 import { ErroDeNegocio } from "../../shared/errors/erro-de-negocio.js";
 import type { AlunosRepository, RegistroDeNivel } from "./alunos.tipos.js";
 
-// Mesmos limites do CHECK da tabela niveis_alfabetizacao (1 a 4).
 const NIVEL_MINIMO = 1;
 const NIVEL_MAXIMO = 4;
 const ORIGEM_MANUAL = "manual";
@@ -18,7 +17,11 @@ export interface PedidoDeNivelManual {
 }
 
 function nivelEhValido(nivelId: number): boolean {
-  return Number.isInteger(nivelId) && nivelId >= NIVEL_MINIMO && nivelId <= NIVEL_MAXIMO;
+  return (
+    Number.isInteger(nivelId) &&
+    nivelId >= NIVEL_MINIMO &&
+    nivelId <= NIVEL_MAXIMO
+  );
 }
 
 export class AlunosService {
@@ -40,9 +43,14 @@ export class AlunosService {
     return this.repositorio.listarAlunosDoProfessor(professorId);
   }
 
-  async registrarNivelManual(pedido: PedidoDeNivelManual): Promise<RegistroDeNivel> {
+  async registrarNivelManual(
+    pedido: PedidoDeNivelManual,
+  ): Promise<RegistroDeNivel> {
     if (!nivelEhValido(pedido.nivelId)) {
-      throw new ErroDeNegocio("Escolha um dos quatro níveis de alfabetização.", STATUS_DADO_INVALIDO);
+      throw new ErroDeNegocio(
+        "Escolha um dos quatro níveis de alfabetização.",
+        STATUS_DADO_INVALIDO,
+      );
     }
 
     const aluno = await this.repositorio.buscarAluno(pedido.alunoId);
@@ -50,7 +58,10 @@ export class AlunosService {
       throw new ErroDeNegocio("Aluno não encontrado.", STATUS_NAO_ENCONTRADO);
     }
     if (aluno.professorId !== pedido.professorId) {
-      throw new ErroDeNegocio("Este aluno não é acompanhado por este professor.", STATUS_SEM_PERMISSAO);
+      throw new ErroDeNegocio(
+        "Este aluno não é acompanhado por este professor.",
+        STATUS_SEM_PERMISSAO,
+      );
     }
     if (aluno.nivelAtualId === pedido.nivelId) {
       throw new ErroDeNegocio(

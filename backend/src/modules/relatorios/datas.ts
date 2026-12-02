@@ -24,14 +24,14 @@ export function formatarDataHora(data: Date | string): string {
   return formatadorDeDataHora.format(new Date(data)).replace(",", " às");
 }
 
-// Subtrai meses de calendário; se o dia não existir no mês de destino
-// (ex.: 31 de maio menos 3 meses), usa o último dia desse mês.
 export function subtrairMeses(data: Date, meses: number): Date {
   const resultado = new Date(data);
   const dia = resultado.getUTCDate();
   resultado.setUTCDate(1);
   resultado.setUTCMonth(resultado.getUTCMonth() - meses);
-  const ultimoDia = new Date(Date.UTC(resultado.getUTCFullYear(), resultado.getUTCMonth() + 1, 0)).getUTCDate();
+  const ultimoDia = new Date(
+    Date.UTC(resultado.getUTCFullYear(), resultado.getUTCMonth() + 1, 0),
+  ).getUTCDate();
   resultado.setUTCDate(Math.min(dia, ultimoDia));
   return resultado;
 }

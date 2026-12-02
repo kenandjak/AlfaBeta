@@ -1,5 +1,3 @@
-// Em desenvolvimento, o Vite encaminha /api para o backend (vite.config.ts).
-// Em produção, VITE_API_URL aponta para a API publicada na Render.
 const urlBase = import.meta.env.VITE_API_URL ?? "";
 
 const MENSAGEM_PADRAO =
@@ -143,7 +141,7 @@ export interface AtividadeComQuestoes extends Atividade {
 
 export interface RespostaDaQuestao {
   questaoId: number;
-  opcaoEscolhida: number; // posição da opção, começando em 1
+  opcaoEscolhida: number;
 }
 
 export interface ResultadoDaSessao {
@@ -178,7 +176,6 @@ export interface ProximaAtividade {
   mensagem: string;
 }
 
-// US05: atividade sugerida com a dificuldade ajustada pelo último desempenho do aluno.
 export function buscarProximaAtividade(alunoId: number, professorId: number) {
   return pedir<ProximaAtividade>(
     `/api/alunos/${alunoId}/proxima-atividade?professorId=${professorId}`,
@@ -198,7 +195,6 @@ export function enviarRespostas(
   });
 }
 
-// Baixa o PDF como arquivo. Erros da API (403, 404...) chegam como mensagem em JSON.
 export async function baixarRelatorioPdf(alunoId: number, professorId: number) {
   let resposta: Response;
   try {

@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Capa from "./Capa";
 import SelecaoPerfil from "./SelecaoPerfil";
 import Inicio from "./Inicio";
@@ -18,9 +18,6 @@ function App() {
 
       <Route path="/aluno" element={<Inicio perfil="aluno" />} />
       <Route path="/aluno/atividades" element={<AtividadesAluno />} />
-
-      {/* Rota antiga: o painel do professor agora fica em /professor. */}
-      <Route path="/inicio" element={<Navigate to="/professor" replace />} />
     </Routes>
   );
 }

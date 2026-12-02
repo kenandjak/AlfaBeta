@@ -10,7 +10,6 @@ import type {
   RelatoriosRepository,
 } from "./relatorios.tipos.js";
 
-// Critério de aceite: o relatório cobre os últimos 3 meses.
 export const MESES_DO_RELATORIO = 3;
 
 const STATUS_NAO_ENCONTRADO = 404;
@@ -19,10 +18,14 @@ const STATUS_SEM_PERMISSAO = 403;
 export interface PedidoDeRelatorio {
   alunoId: number;
   professorId: number;
-  agora?: Date; // só para testes
+  agora?: Date;
 }
 
-function plural(quantidade: number, singular: string, pluralDaPalavra: string): string {
+function plural(
+  quantidade: number,
+  singular: string,
+  pluralDaPalavra: string,
+): string {
   return `${quantidade} ${quantidade === 1 ? singular : pluralDaPalavra}`;
 }
 
@@ -33,7 +36,9 @@ export class RelatoriosService {
     this.repositorio = repositorio;
   }
 
-  async gerarRelatorioDoAluno(pedido: PedidoDeRelatorio): Promise<RelatorioProgresso> {
+  async gerarRelatorioDoAluno(
+    pedido: PedidoDeRelatorio,
+  ): Promise<RelatorioProgresso> {
     const agora = pedido.agora ?? new Date();
 
     const aluno = await this.repositorio.buscarAluno(pedido.alunoId);
@@ -41,10 +46,12 @@ export class RelatoriosService {
       throw new ErroDeNegocio("Aluno não encontrado.", STATUS_NAO_ENCONTRADO);
     }
     if (aluno.professorId !== pedido.professorId) {
-      throw new ErroDeNegocio("Este aluno não é acompanhado por este professor.", STATUS_SEM_PERMISSAO);
+      throw new ErroDeNegocio(
+        "Este aluno não é acompanhado por este professor.",
+        STATUS_SEM_PERMISSAO,
+      );
     }
 
-    // Só dados DESTE aluno: tanto o histórico quanto o restante vêm filtrados por aluno.id.
     const [niveis, historico] = await Promise.all([
       this.repositorio.listarNiveis(),
       this.repositorio.listarHistoricoDoAluno(aluno.id),
@@ -62,13 +69,19 @@ function montarRelatorio(
 ): RelatorioProgresso {
   const inicio = subtrairMeses(agora, MESES_DO_RELATORIO);
   const porId = new Map(niveis.map((nivel) => [nivel.id, nivel]));
-  const nivelDe = (id: number): Nivel => porId.get(id) ?? { id, nome: `Nível ${id}` };
+  const nivelDe = (id: number): Nivel =>
+    porId.get(id) ?? { id, nome: `Nível ${id}` };
 
-  const ordenado = [...historico].sort((a, b) => a.alteradoEm.localeCompare(b.alteradoEm));
-  const antesDoPeriodo = ordenado.filter((r) => new Date(r.alteradoEm) <= inicio);
-  const noPeriodo = ordenado.filter((r) => new Date(r.alteradoEm) > inicio && new Date(r.alteradoEm) <= agora);
+  const ordenado = [...historico].sort((a, b) =>
+    a.alteradoEm.localeCompare(b.alteradoEm),
+  );
+  const antesDoPeriodo = ordenado.filter(
+    (r) => new Date(r.alteradoEm) <= inicio,
+  );
+  const noPeriodo = ordenado.filter(
+    (r) => new Date(r.alteradoEm) > inicio && new Date(r.alteradoEm) <= agora,
+  );
 
-  // Nível em que o aluno estava no começo da janela e a data em que a linha começa.
   let nivelInicialId: number;
   let dataDoInicio = inicio;
   let rotuloDoInicio: PontoDoGrafico["rotulo"] = "Início do período";
@@ -77,7 +90,6 @@ function montarRelatorio(
   if (antesDoPeriodo.length > 0) {
     nivelInicialId = antesDoPeriodo[antesDoPeriodo.length - 1].nivelNovoId;
   } else if (noPeriodo.length > 0 && noPeriodo[0].nivelAnteriorId === null) {
-    // Aluno novo: o primeiro registro dele é o ponto de partida, não uma "mudança".
     nivelInicialId = noPeriodo[0].nivelNovoId;
     dataDoInicio = new Date(noPeriodo[0].alteradoEm);
     rotuloDoInicio = "Primeiro registro";
@@ -85,7 +97,7 @@ function montarRelatorio(
   } else if (noPeriodo.length > 0) {
     nivelInicialId = noPeriodo[0].nivelAnteriorId!;
   } else {
-    nivelInicialId = aluno.nivelAtualId; // sem nenhum histórico
+    nivelInicialId = aluno.nivelAtualId;
   }
 
   const mudancas: MudancaDeNivel[] = mudancasDoPeriodo.map((registro) => {
@@ -101,12 +113,30 @@ function montarRelatorio(
   });
 
   const nivelInicial = nivelDe(nivelInicialId);
-  const nivelAtual = mudancas.length > 0 ? mudancas[mudancas.length - 1].para : nivelInicial;
+  const nivelAtual =
+    mudancas.length > 0 ? mudancas[mudancas.length - 1].para : nivelInicial;
 
   const pontos: PontoDoGrafico[] = [
-    { data: dataDoInicio.toISOString(), dataTexto: formatarData(dataDoInicio), nivel: nivelInicial, rotulo: rotuloDoInicio },
-    ...mudancas.map((m): PontoDoGrafico => ({ data: m.data, dataTexto: m.dataTexto, nivel: m.para, rotulo: "Mudança de nível" })),
-    { data: agora.toISOString(), dataTexto: formatarData(agora), nivel: nivelAtual, rotulo: "Hoje" },
+    {
+      data: dataDoInicio.toISOString(),
+      dataTexto: formatarData(dataDoInicio),
+      nivel: nivelInicial,
+      rotulo: rotuloDoInicio,
+    },
+    ...mudancas.map(
+      (m): PontoDoGrafico => ({
+        data: m.data,
+        dataTexto: m.dataTexto,
+        nivel: m.para,
+        rotulo: "Mudança de nível",
+      }),
+    ),
+    {
+      data: agora.toISOString(),
+      dataTexto: formatarData(agora),
+      nivel: nivelAtual,
+      rotulo: "Hoje",
+    },
   ];
 
   const inicioTexto = formatarData(inicio);
@@ -118,15 +148,34 @@ function montarRelatorio(
     professor: { nome: aluno.professorNome },
     geradoEm: agora.toISOString(),
     geradoEmTexto: formatarDataHora(agora),
-    periodo: { inicio: inicio.toISOString(), fim: agora.toISOString(), inicioTexto, fimTexto },
+    periodo: {
+      inicio: inicio.toISOString(),
+      fim: agora.toISOString(),
+      inicioTexto,
+      fimTexto,
+    },
     niveis,
     nivelInicial,
     nivelAtual,
     variacao,
     mudancas,
     pontos,
-    resumo: escreverResumo(aluno.nome, nivelInicial, nivelAtual, variacao, mudancas.length, inicioTexto, fimTexto),
-    alternativaTextual: escreverAlternativaTextual(aluno.nome, niveis, pontos, inicioTexto, fimTexto),
+    resumo: escreverResumo(
+      aluno.nome,
+      nivelInicial,
+      nivelAtual,
+      variacao,
+      mudancas.length,
+      inicioTexto,
+      fimTexto,
+    ),
+    alternativaTextual: escreverAlternativaTextual(
+      aluno.nome,
+      niveis,
+      pontos,
+      inicioTexto,
+      fimTexto,
+    ),
   };
 }
 
@@ -143,7 +192,11 @@ function escreverResumo(
   if (quantidadeDeMudancas === 0) {
     return `${periodo}, ${nome} permaneceu no nível ${nivelAtual.nome}. Nenhuma mudança de nível foi registrada.`;
   }
-  const mudou = plural(quantidadeDeMudancas, "mudança de nível registrada", "mudanças de nível registradas");
+  const mudou = plural(
+    quantidadeDeMudancas,
+    "mudança de nível registrada",
+    "mudanças de nível registradas",
+  );
   if (variacao > 0) {
     return `${periodo}, ${nome} avançou ${plural(variacao, "nível", "níveis")}: de ${nivelInicial.nome} para ${nivelAtual.nome} (${mudou}).`;
   }
@@ -153,7 +206,6 @@ function escreverResumo(
   return `${periodo}, ${nome} teve ${mudou} e terminou o período no mesmo nível em que começou: ${nivelAtual.nome}.`;
 }
 
-// Texto que substitui o gráfico para quem não consegue vê-lo (leitor de tela, impressão em preto e branco).
 function escreverAlternativaTextual(
   nome: string,
   niveis: Nivel[],
@@ -163,7 +215,12 @@ function escreverAlternativaTextual(
 ): string {
   const escala = niveis.map((n) => `${n.id} ${n.nome}`).join(", ");
   const itens = pontos.map((p) => {
-    const posicao = p.rotulo === "Hoje" ? "Hoje" : p.rotulo === "Mudança de nível" ? "Mudou" : "Começo";
+    const posicao =
+      p.rotulo === "Hoje"
+        ? "Hoje"
+        : p.rotulo === "Mudança de nível"
+          ? "Mudou"
+          : "Começo";
     return `${p.dataTexto}: ${p.nivel.nome} (${posicao})`;
   });
   return (

@@ -5,7 +5,6 @@ import type { ProgressoService } from "./progresso.service.js";
 export function criarRotasDeProgresso(service: ProgressoService): Router {
   const rotas = Router();
 
-  // GET /api/alunos/:alunoId/progresso?professorId=1
   rotas.get("/alunos/:alunoId/progresso", async (req, res) => {
     const progresso = await service.calcularProgresso({
       alunoId: lerInteiroPositivo(req.params.alunoId, "o aluno"),

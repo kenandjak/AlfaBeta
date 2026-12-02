@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   background: white;
-  font-family: 'Poppins', 'Itim', sans-serif;
+  font-family: "Poppins", "Itim", sans-serif;
   color: var(--texto);
   box-sizing: border-box;
 }
@@ -69,12 +69,14 @@
   text-decoration: none;
   box-sizing: border-box;
   overflow: hidden;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
 }
 
-/* Faixa colorida no topo dos cards */
 .perfil__cartao::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -90,7 +92,6 @@
   background: var(--laranja);
 }
 
-/* Efeito ao passar o mouse */
 .perfil__cartao:hover,
 .perfil__cartao:focus-visible {
   transform: translateY(-4px);
@@ -107,7 +108,6 @@
   outline-offset: 3px;
 }
 
-/* Imagens da professora e do aluno */
 .perfil__imagem {
   width: 190px;
   height: 190px;
@@ -115,14 +115,12 @@
   display: block;
 }
 
-/* Títulos */
 .perfil__titulo {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--roxo);
 }
 
-/* Descrições */
 .perfil__descricao {
   flex: 1;
   font-size: 0.97rem;
@@ -130,7 +128,6 @@
   color: #4a556b;
 }
 
-/* Botões */
 .perfil__acessar {
   margin-top: 8px;
   padding: 11px 30px;
@@ -146,7 +143,6 @@
   background: #3a3d80;
 }
 
-/* Responsividade */
 @media (max-width: 640px) {
   .perfil {
     padding: 20px 14px;
@@ -167,7 +163,6 @@
   }
 }
 
-/* Respeita usuários que preferem menos animações */
 @media (prefers-reduced-motion: reduce) {
   .perfil__cartao {
     transition: none;
@@ -179,4 +174,3 @@
     transform: none;
   }
 }
-
