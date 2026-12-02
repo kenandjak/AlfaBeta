@@ -121,6 +121,67 @@ export function buscarProgresso(alunoId: number, professorId: number) {
   );
 }
 
+export interface Atividade {
+  id: number;
+  nivelId: number;
+  titulo: string;
+  descricao: string | null;
+  dificuldade: number;
+  duracaoMinutos: number;
+}
+
+export interface Questao {
+  id: number;
+  ordem: number;
+  enunciado: string;
+  opcoes: string[];
+}
+
+export interface AtividadeComQuestoes extends Atividade {
+  questoes: Questao[];
+}
+
+export interface RespostaDaQuestao {
+  questaoId: number;
+  opcaoEscolhida: number; // posição da opção, começando em 1
+}
+
+export interface ResultadoDaSessao {
+  sessaoId: number;
+  totalQuestoes: number;
+  acertos: number;
+  percentualAcerto: number;
+  estrelas: number;
+  mensagem: string;
+  resultados: {
+    questaoId: number;
+    opcaoEscolhida: number;
+    respostaCorreta: number;
+    acertou: boolean;
+  }[];
+}
+
+export function buscarAtividades(nivelId: number) {
+  return pedir<Atividade[]>(`/api/atividades?nivelId=${nivelId}`);
+}
+
+export function buscarAtividade(atividadeId: number) {
+  return pedir<AtividadeComQuestoes>(`/api/atividades/${atividadeId}`);
+}
+
+export function enviarRespostas(
+  alunoId: number,
+  professorId: number,
+  atividadeId: number,
+  respostas: RespostaDaQuestao[],
+) {
+  return pedir<ResultadoDaSessao>(`/api/alunos/${alunoId}/sessoes`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ professorId, atividadeId, respostas }),
+  });
+}
+
 // Baixa o PDF como arquivo. Erros da API (403, 404...) chegam como mensagem em JSON.
 export async function baixarRelatorioPdf(alunoId: number, professorId: number) {
   let resposta: Response;

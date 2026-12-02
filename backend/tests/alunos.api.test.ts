@@ -3,11 +3,13 @@ import type { Server } from "node:http";
 import { after, before, describe, it } from "node:test";
 import { criarApp } from "../src/app.js";
 import { AlunosService } from "../src/modules/alunos/alunos.service.js";
+import { AtividadesService } from "../src/modules/atividades/atividades.service.js";
 import { ProgressoService } from "../src/modules/progresso/progresso.service.js";
 import { RelatoriosService } from "../src/modules/relatorios/relatorios.service.js";
 import { RepositorioEmMemoria } from "./repositorio-em-memoria.js";
-import { RepositorioProgressoEmMemoria } from "./repositorio-progresso-em-memoria.ts";
-import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.ts";
+import { RepositorioAtividadesEmMemoria } from "./repositorio-atividades-em-memoria.js";
+import { RepositorioProgressoEmMemoria } from "./repositorio-progresso-em-memoria.js";
+import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.js";
 
 // Sobe a API de verdade (Express), mas com o repositório em memória.
 describe("API de níveis de alfabetização", () => {
@@ -21,6 +23,7 @@ describe("API de níveis de alfabetização", () => {
       new AlunosService(repositorio),
       new RelatoriosService(new RepositorioRelatorioEmMemoria()),
       new ProgressoService(new RepositorioProgressoEmMemoria()),
+      new AtividadesService(new RepositorioAtividadesEmMemoria()),
     ).listen(0);
     await new Promise((pronto) => servidor.once("listening", pronto));
     const endereco = servidor.address();

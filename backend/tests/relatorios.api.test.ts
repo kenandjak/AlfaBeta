@@ -3,9 +3,11 @@ import type { Server } from "node:http";
 import { after, before, describe, it } from "node:test";
 import { criarApp } from "../src/app.js";
 import { AlunosService } from "../src/modules/alunos/alunos.service.js";
+import { AtividadesService } from "../src/modules/atividades/atividades.service.js";
 import { ProgressoService } from "../src/modules/progresso/progresso.service.js";
 import { RelatoriosService } from "../src/modules/relatorios/relatorios.service.js";
 import { RepositorioEmMemoria } from "./repositorio-em-memoria.js";
+import { RepositorioAtividadesEmMemoria } from "./repositorio-atividades-em-memoria.js";
 import { RepositorioProgressoEmMemoria } from "./repositorio-progresso-em-memoria.js";
 import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.js";
 
@@ -37,6 +39,7 @@ describe("API do relatório individual de progresso", () => {
       new AlunosService(new RepositorioEmMemoria()),
       new RelatoriosService(repositorio),
       new ProgressoService(new RepositorioProgressoEmMemoria()),
+      new AtividadesService(new RepositorioAtividadesEmMemoria()),
     ).listen(0);
     await new Promise((pronto) => servidor.once("listening", pronto));
     const endereco = servidor.address();
