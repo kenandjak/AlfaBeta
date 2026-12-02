@@ -3,9 +3,11 @@ import type { Server } from "node:http";
 import { after, before, describe, it } from "node:test";
 import { criarApp } from "../src/app.js";
 import { AlunosService } from "../src/modules/alunos/alunos.service.js";
+import { ProgressoService } from "../src/modules/progresso/progresso.service.js";
 import { RelatoriosService } from "../src/modules/relatorios/relatorios.service.js";
 import { RepositorioEmMemoria } from "./repositorio-em-memoria.js";
-import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.js";
+import { RepositorioProgressoEmMemoria } from "./repositorio-progresso-em-memoria.ts";
+import { RepositorioRelatorioEmMemoria } from "./repositorio-relatorio-em-memoria.ts";
 
 // Sobe a API de verdade (Express), mas com o repositório em memória.
 describe("API de níveis de alfabetização", () => {
@@ -18,6 +20,7 @@ describe("API de níveis de alfabetização", () => {
     servidor = criarApp(
       new AlunosService(repositorio),
       new RelatoriosService(new RepositorioRelatorioEmMemoria()),
+      new ProgressoService(new RepositorioProgressoEmMemoria()),
     ).listen(0);
     await new Promise((pronto) => servidor.once("listening", pronto));
     const endereco = servidor.address();
@@ -44,9 +47,14 @@ describe("API de níveis de alfabetização", () => {
   });
 
   it("registra um nível válido e responde 201", async () => {
-    const resposta = await enviarNivel(JSON.stringify({ professorId: 1, nivelId: 2 }));
+    const resposta = await enviarNivel(
+      JSON.stringify({ professorId: 1, nivelId: 2 }),
+    );
     assert.equal(resposta.status, 201);
-    const corpo = (await resposta.json()) as { origem: string; nivelNovoId: number };
+    const corpo = (await resposta.json()) as {
+      origem: string;
+      nivelNovoId: number;
+    };
     assert.equal(corpo.origem, "manual");
     assert.equal(corpo.nivelNovoId, 2);
   });
@@ -54,7 +62,10 @@ describe("API de níveis de alfabetização", () => {
   const requisicoesInvalidas: [string, string][] = [
     ["sem nível", JSON.stringify({ professorId: 1 })],
     ["nível fora do intervalo", JSON.stringify({ professorId: 1, nivelId: 7 })],
-    ["nível que não é número", JSON.stringify({ professorId: 1, nivelId: "abc" })],
+    [
+      "nível que não é número",
+      JSON.stringify({ professorId: 1, nivelId: "abc" }),
+    ],
     ["sem professor", JSON.stringify({ nivelId: 3 })],
     ["JSON quebrado", "{nivelId:"],
   ];

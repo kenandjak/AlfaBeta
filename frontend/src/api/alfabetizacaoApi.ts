@@ -1,107 +1,145 @@
 // Em desenvolvimento, o Vite encaminha /api para o backend (vite.config.ts).
 // Em produção, VITE_API_URL aponta para a API publicada na Render.
-const urlBase = import.meta.env.VITE_API_URL ?? ''
+const urlBase = import.meta.env.VITE_API_URL ?? "";
 
-const MENSAGEM_PADRAO = 'Não foi possível concluir. Tente novamente em instantes.'
+const MENSAGEM_PADRAO =
+  "Não foi possível concluir. Tente novamente em instantes.";
 const MENSAGEM_SEM_CONEXAO =
-  'Não conseguimos falar com o servidor. Confira sua internet e tente de novo.'
+  "Não conseguimos falar com o servidor. Confira sua internet e tente de novo.";
 
 export interface Nivel {
-  id: number
-  nome: string
+  id: number;
+  nome: string;
 }
 
 export interface Professor {
-  id: number
-  nome: string
+  id: number;
+  nome: string;
 }
 
 export interface Aluno {
-  id: number
-  nome: string
-  nivelAtual: Nivel
+  id: number;
+  nome: string;
+  nivelAtual: Nivel;
 }
 
 async function pedir<T>(caminho: string, opcoes?: RequestInit): Promise<T> {
-  let resposta: Response
+  let resposta: Response;
   try {
-    resposta = await fetch(`${urlBase}${caminho}`, opcoes)
+    resposta = await fetch(`${urlBase}${caminho}`, opcoes);
   } catch {
-    throw new Error(MENSAGEM_SEM_CONEXAO)
+    throw new Error(MENSAGEM_SEM_CONEXAO);
   }
 
   if (!resposta.ok) {
-    const erro = await resposta.json().catch(() => null)
-    throw new Error(erro?.mensagem ?? MENSAGEM_PADRAO)
+    const erro = await resposta.json().catch(() => null);
+    throw new Error(erro?.mensagem ?? MENSAGEM_PADRAO);
   }
-  return resposta.json()
+  return resposta.json();
 }
 
 export function buscarNiveis() {
-  return pedir<Nivel[]>('/api/niveis')
+  return pedir<Nivel[]>("/api/niveis");
 }
 
 export function buscarProfessores() {
-  return pedir<Professor[]>('/api/professores')
+  return pedir<Professor[]>("/api/professores");
 }
 
 export function buscarAlunosDoProfessor(professorId: number) {
-  return pedir<Aluno[]>(`/api/professores/${professorId}/alunos`)
+  return pedir<Aluno[]>(`/api/professores/${professorId}/alunos`);
 }
 
-export function registrarNivel(alunoId: number, professorId: number, nivelId: number) {
+export function registrarNivel(
+  alunoId: number,
+  professorId: number,
+  nivelId: number,
+) {
   return pedir(`/api/alunos/${alunoId}/niveis`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ professorId, nivelId }),
-  })
+  });
 }
 
 export interface MudancaDeNivel {
-  dataTexto: string
-  de: Nivel
-  para: Nivel
-  tipo: 'Avanço' | 'Retrocesso'
+  dataTexto: string;
+  de: Nivel;
+  para: Nivel;
+  tipo: "Avanço" | "Retrocesso";
 }
 
 export interface PontoDoGrafico {
-  data: string
-  dataTexto: string
-  nivel: Nivel
-  rotulo: string
+  data: string;
+  dataTexto: string;
+  nivel: Nivel;
+  rotulo: string;
 }
 
 export interface RelatorioProgresso {
-  aluno: { id: number; nome: string }
-  professor: { nome: string }
-  geradoEmTexto: string
-  periodo: { inicio: string; fim: string; inicioTexto: string; fimTexto: string }
-  niveis: Nivel[]
-  nivelInicial: Nivel
-  nivelAtual: Nivel
-  variacao: number
-  mudancas: MudancaDeNivel[]
-  pontos: PontoDoGrafico[]
-  resumo: string
-  alternativaTextual: string
+  aluno: { id: number; nome: string };
+  professor: { nome: string };
+  geradoEmTexto: string;
+  periodo: {
+    inicio: string;
+    fim: string;
+    inicioTexto: string;
+    fimTexto: string;
+  };
+  niveis: Nivel[];
+  nivelInicial: Nivel;
+  nivelAtual: Nivel;
+  variacao: number;
+  mudancas: MudancaDeNivel[];
+  pontos: PontoDoGrafico[];
+  resumo: string;
+  alternativaTextual: string;
 }
 
 export function buscarRelatorio(alunoId: number, professorId: number) {
-  return pedir<RelatorioProgresso>(`/api/alunos/${alunoId}/relatorio?professorId=${professorId}`)
+  return pedir<RelatorioProgresso>(
+    `/api/alunos/${alunoId}/relatorio?professorId=${professorId}`,
+  );
+}
+
+export interface ProgressoDoAluno {
+  alunoId: number;
+  houveProgresso: boolean;
+  motivos: ("subiu_de_nivel" | "ganho_de_acerto")[];
+  mudouDeNivel: boolean;
+  taxaUltimos7Dias: number | null;
+  taxa7DiasAnteriores: number | null;
+  ganhoPontos: number | null;
+  limiarGanhoPontos: number;
+  janelaDias: number;
+  resumo: string;
+}
+
+export function buscarProgresso(alunoId: number, professorId: number) {
+  return pedir<ProgressoDoAluno>(
+    `/api/alunos/${alunoId}/progresso?professorId=${professorId}`,
+  );
 }
 
 // Baixa o PDF como arquivo. Erros da API (403, 404...) chegam como mensagem em JSON.
 export async function baixarRelatorioPdf(alunoId: number, professorId: number) {
-  let resposta: Response
+  let resposta: Response;
   try {
-    resposta = await fetch(`${urlBase}/api/alunos/${alunoId}/relatorio.pdf?professorId=${professorId}`)
+    resposta = await fetch(
+      `${urlBase}/api/alunos/${alunoId}/relatorio.pdf?professorId=${professorId}`,
+    );
   } catch {
-    throw new Error(MENSAGEM_SEM_CONEXAO)
+    throw new Error(MENSAGEM_SEM_CONEXAO);
   }
   if (!resposta.ok) {
-    const erro = await resposta.json().catch(() => null)
-    throw new Error(erro?.mensagem ?? MENSAGEM_PADRAO)
+    const erro = await resposta.json().catch(() => null);
+    throw new Error(erro?.mensagem ?? MENSAGEM_PADRAO);
   }
-  const nome = /filename="([^"]+)"/.exec(resposta.headers.get('Content-Disposition') ?? '')?.[1]
-  return { arquivo: await resposta.blob(), nome: nome ?? 'relatorio-progresso.pdf' }
+  const nome = /filename="([^"]+)"/.exec(
+    resposta.headers.get("Content-Disposition") ?? "",
+  )?.[1];
+  return {
+    arquivo: await resposta.blob(),
+    nome: nome ?? "relatorio-progresso.pdf",
+  };
 }

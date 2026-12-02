@@ -4,10 +4,16 @@ import { criarRotasDeAlunos } from "./modules/alunos/alunos.controller.js";
 import type { AlunosService } from "./modules/alunos/alunos.service.js";
 import { criarRotasDeRelatorios } from "./modules/relatorios/relatorios.controller.js";
 import type { RelatoriosService } from "./modules/relatorios/relatorios.service.js";
+import { criarRotasDeProgresso } from "./modules/progresso/progresso.controller.js";
+import type { ProgressoService } from "./modules/progresso/progresso.service.js";
 import { tratarErros } from "./shared/errors/tratar-erros.js";
 
 // disponivel em http://localhost:3000/api/health
-export function criarApp(alunosService: AlunosService, relatoriosService: RelatoriosService) {
+export function criarApp(
+  alunosService: AlunosService,
+  relatoriosService: RelatoriosService,
+  progressoService: ProgressoService,
+) {
   const app = express();
 
   app.use(cors());
@@ -22,6 +28,7 @@ export function criarApp(alunosService: AlunosService, relatoriosService: Relato
 
   app.use("/api", criarRotasDeAlunos(alunosService));
   app.use("/api", criarRotasDeRelatorios(relatoriosService));
+  app.use("/api", criarRotasDeProgresso(progressoService));
   app.use(tratarErros);
 
   return app;
