@@ -18,7 +18,16 @@ export function criarApp(
 ) {
   const app = express();
 
-  app.use(cors());
+  const origensPermitidas = (process.env.CORS_ORIGIN ?? "")
+    .split(",")
+    .map((origem) => origem.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+  app.use(
+    cors({
+      origin: origensPermitidas.length > 0 ? origensPermitidas : "*",
+      exposedHeaders: ["Content-Disposition"],
+    }),
+  );
   app.use(express.json());
 
   app.get("/api/health", (_req, res) => {
